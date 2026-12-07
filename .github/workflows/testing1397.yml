@@ -4,11 +4,9 @@ on: [workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
-    env:
-      # PIPENV_VENV_IN_PROJECT: "1"
-      WORKON_HOME: /tmp/custom-workon-home
+  
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
