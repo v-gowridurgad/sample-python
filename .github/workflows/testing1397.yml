@@ -5,9 +5,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      PIPENV_VENV_IN_PROJECT: "1"
-  
-      # WORKON_HOME: /tmp/custom-workon-home
+      # PIPENV_VENV_IN_PROJECT: "1"
+      WORKON_HOME: /tmp/custom-workon-home
     steps:
       - uses: actions/checkout@v4
 
