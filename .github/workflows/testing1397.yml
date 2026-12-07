@@ -1,0 +1,21 @@
+name: pipenv-cache-test
+on: [workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PIPENV_VENV_IN_PROJECT: "1"
+  
+      # WORKON_HOME: /tmp/custom-workon-home
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pipenv
+
+      - run: python -m pip install pipenv
+      - run: pipenv sync
+      - run: pipenv --venv
