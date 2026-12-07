@@ -4,6 +4,10 @@ on: [workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PIPENV_VENV_IN_PROJECT: "1"
+      # For WORKON_HOME scenario, comment the line above and set:
+      # WORKON_HOME: /tmp/custom-workon-home
   
     steps:
       - uses: actions/checkout@v7
