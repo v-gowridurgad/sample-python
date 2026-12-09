@@ -20,6 +20,11 @@ jobs:
             ca-certificates curl git
           rm -rf /var/lib/apt/lists/*
 
+      - name: Use Ubuntu Python builds on Debian (workaround)
+        run: |
+          # Debian 12 -> Ubuntu 22.04, Debian 13 -> Ubuntu 24.04
+          echo -e 'DISTRIB_ID=Ubuntu\nDISTRIB_RELEASE=24.04\nDISTRIB_CODENAME=noble\nDISTRIB_DESCRIPTION="Ubuntu 24.04 LTS"' | tee /etc/lsb-release
+
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
