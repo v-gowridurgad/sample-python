@@ -23,7 +23,8 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.14"
+          check-latest: true
 
       - name: Verify Python
         run: |
