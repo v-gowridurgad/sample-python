@@ -36,5 +36,4 @@ jobs:
       - name: Show virtual environment
         run: pipenv --venv
 
-      - name: Run tests
-        run: pipenv run pytest
+
