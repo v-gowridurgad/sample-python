@@ -15,8 +15,7 @@ jobs:
         os: [ubuntu-latest]
       
 
-    env:
-       PIPENV_VENV_IN_PROJECT: "1"
+   
 
     steps:
       - uses: actions/checkout@v7
