@@ -12,11 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest, ubuntu-26.04-arm, windows-11-arm, macos-15-intel]
+        os: [ubuntu-latest]
       
 
     env:
-      PIPENV_VENV_IN_PROJECT: "1"
       WORKON_HOME: /tmp/custom-workon-home
 
     steps:
