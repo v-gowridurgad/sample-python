@@ -1,21 +1,40 @@
+
 name: pipenv-cache-test
-on: [workflow_dispatch]
+
+on:
+  workflow_dispatch:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, ubuntu-26.04-arm, windows-11-arm, macos-15-intel]
+      
+
     env:
-     
+      PIPENV_VENV_IN_PROJECT: "1"
       WORKON_HOME: /tmp/custom-workon-home
-  
+
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.14"
           cache: pipenv
 
-      - run: python -m pip install pipenv
-      - run: pipenv sync
-      - run: pipenv --venv
+      - name: Install Pipenv
+        run: python -m pip install pipenv
+
+      - name: Install dependencies
+        run: pipenv sync
+
+      - name: Show virtual environment
+        run: pipenv --venv
+
+      - name: Run tests
+        run: pipenv run pytest
